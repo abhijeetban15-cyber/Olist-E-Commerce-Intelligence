@@ -1,0 +1,421 @@
+{
+  "generated_at_utc": "2026-12-06T17:55:30.328320+00:00",
+  "schema_validation": {
+    "is_valid": true,
+    "present_tables": [
+      "category_translation",
+      "customers",
+      "geolocation",
+      "order_items",
+      "order_payments",
+      "order_reviews",
+      "orders",
+      "products",
+      "sellers"
+    ],
+    "missing_optional_tables": []
+  },
+  "table_summaries": {
+    "orders": {
+      "raw_rows": 99441,
+      "clean_rows": 99441,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "dropped_missing_purchase_ts": 0,
+      "date_parsing": {
+        "order_purchase_timestamp": {
+          "raw_non_null": 99441,
+          "parsed_non_null": 99441,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 0
+        },
+        "order_approved_at": {
+          "raw_non_null": 99281,
+          "parsed_non_null": 99281,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 160
+        },
+        "order_delivered_carrier_date": {
+          "raw_non_null": 97658,
+          "parsed_non_null": 97658,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 1783
+        },
+        "order_delivered_customer_date": {
+          "raw_non_null": 96476,
+          "parsed_non_null": 96476,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 2965
+        },
+        "order_estimated_delivery_date": {
+          "raw_non_null": 99441,
+          "parsed_non_null": 99441,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 0
+        }
+      },
+      "missing_after": {
+        "order_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "order_status": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "order_purchase_timestamp": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "order_approved_at": {
+          "missing_count": 160,
+          "missing_pct": 0.16
+        },
+        "order_delivered_carrier_date": {
+          "missing_count": 1783,
+          "missing_pct": 1.79
+        },
+        "order_delivered_customer_date": {
+          "missing_count": 2965,
+          "missing_pct": 2.98
+        },
+        "order_estimated_delivery_date": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "order_items": {
+      "raw_rows": 112650,
+      "clean_rows": 112650,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "numeric_coercions": {
+        "order_item_id": 0,
+        "price": 0,
+        "freight_value": 0
+      },
+      "anomalies": {
+        "negative_price_rows": 0,
+        "negative_freight_rows": 0
+      },
+      "date_parsing": {
+        "shipping_limit_date": {
+          "raw_non_null": 112650,
+          "parsed_non_null": 112650,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 0
+        }
+      },
+      "missing_after": {
+        "order_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "order_item_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "product_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "seller_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "shipping_limit_date": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "price": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "freight_value": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "item_total_value": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "order_payments": {
+      "raw_rows": 103886,
+      "clean_rows": 103886,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "numeric_coercions": {
+        "payment_sequential": 0,
+        "payment_installments": 0,
+        "payment_value": 0
+      },
+      "anomalies": {
+        "zero_or_negative_payment_rows": 9,
+        "not_defined_payment_type_rows": 3
+      },
+      "missing_after": {
+        "order_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "payment_sequential": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "payment_type": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "payment_installments": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "payment_value": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "customers": {
+      "raw_rows": 99441,
+      "clean_rows": 99441,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "unique_customer_ids": 99441,
+      "unique_customer_unique_ids": 96096,
+      "missing_after": {
+        "customer_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_unique_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_zip_code_prefix": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_city": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_state": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "customer_state_name": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "products": {
+      "raw_rows": 32951,
+      "clean_rows": 32951,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "missing_category_labeled_uncategorized": 610,
+      "numeric_coercions": {
+        "product_name_length": 0,
+        "product_description_length": 0,
+        "product_photos_qty": 0,
+        "product_weight_g": 0,
+        "product_length_cm": 0,
+        "product_height_cm": 0,
+        "product_width_cm": 0
+      },
+      "anomalies": {
+        "zero_or_negative_weight_products": 4
+      },
+      "missing_after": {
+        "product_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "product_category_name": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "product_name_length": {
+          "missing_count": 610,
+          "missing_pct": 1.85
+        },
+        "product_description_length": {
+          "missing_count": 610,
+          "missing_pct": 1.85
+        },
+        "product_photos_qty": {
+          "missing_count": 610,
+          "missing_pct": 1.85
+        },
+        "product_weight_g": {
+          "missing_count": 2,
+          "missing_pct": 0.01
+        },
+        "product_length_cm": {
+          "missing_count": 2,
+          "missing_pct": 0.01
+        },
+        "product_height_cm": {
+          "missing_count": 2,
+          "missing_pct": 0.01
+        },
+        "product_width_cm": {
+          "missing_count": 2,
+          "missing_pct": 0.01
+        },
+        "product_category_name_english": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "product_category_english_clean": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "sellers": {
+      "raw_rows": 3095,
+      "clean_rows": 3095,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "missing_after": {
+        "seller_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "seller_zip_code_prefix": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "seller_city": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "seller_state": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "seller_state_name": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "order_reviews": {
+      "raw_rows": 99224,
+      "clean_rows": 99224,
+      "exact_duplicates_removed": 0,
+      "pk_duplicates_removed": 0,
+      "numeric_coercions": {
+        "review_score": 0
+      },
+      "date_parsing": {
+        "review_creation_date": {
+          "raw_non_null": 99224,
+          "parsed_non_null": 99224,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 0
+        },
+        "review_answer_timestamp": {
+          "raw_non_null": 99224,
+          "parsed_non_null": 99224,
+          "invalid_coerced_to_nat": 0,
+          "missing_after": 0
+        }
+      },
+      "missing_after": {
+        "review_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "order_id": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "review_score": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "review_comment_title": {
+          "missing_count": 87656,
+          "missing_pct": 88.34
+        },
+        "review_comment_message": {
+          "missing_count": 58247,
+          "missing_pct": 58.7
+        },
+        "review_creation_date": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "review_answer_timestamp": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    },
+    "geolocation": {
+      "raw_rows": 1000163,
+      "clean_rows": 19015,
+      "exact_duplicates_removed": 261831,
+      "zip_prefix_deduplicated_rows": 719317,
+      "numeric_coercions": {
+        "geolocation_lat": 0,
+        "geolocation_lng": 0
+      },
+      "missing_after": {
+        "geolocation_zip_code_prefix": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "geolocation_lat": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "geolocation_lng": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "geolocation_city": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "geolocation_state": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        },
+        "coordinate_samples": {
+          "missing_count": 0,
+          "missing_pct": 0.0
+        }
+      }
+    }
+  },
+  "referential_integrity": {
+    "orders_without_items": 775,
+    "orders_without_payments": 1,
+    "order_items_without_product": 0,
+    "order_items_without_seller": 0,
+    "delivered_orders_total": 96478,
+    "delivered_orders_missing_delivery_timestamp": 8
+  },
+  "analytical_tables": {
+    "fact_orders_rows": 99441,
+    "fact_order_items_rows": 112650,
+    "dim_customers_rows": 99441,
+    "dim_products_rows": 32951,
+    "dim_sellers_rows": 3095,
+    "dim_geolocation_rows": 19015,
+    "fact_payments_rows": 103886,
+    "fact_reviews_rows": 99224
+  }
+}

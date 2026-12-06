@@ -1,0 +1,8 @@
+segment,customer_count,total_revenue,avg_recency_days,avg_frequency,avg_monetary,avg_order_value,avg_review_score,customer_share_pct,revenue_share_pct,recommended_action
+Champions,1013,377022.54,93.8,2.19,372.18,171.4,4.25,1.07,2.4,"Reward with VIP perks, early access, and referral incentives to sustain advocacy."
+Loyal Customers,840,207653.23,187.8,2.07,247.21,118.95,4.09,0.88,1.32,Upsell complementary categories and offer loyalty tier benefits to grow basket size.
+New Customers,18357,3006110.12,50.3,1.0,163.76,163.76,4.28,19.33,19.1,Trigger post-delivery onboarding and second-purchase voucher within 30 days.
+Potential Loyalists,18397,3048921.78,140.7,1.0,165.73,165.73,4.06,19.37,19.37,Send personalized category recommendations before the 90-day drop-off window.
+Needs Attention,11323,815795.21,225.2,1.0,72.05,72.05,4.06,11.92,5.18,Re-engage with targeted seasonal promotions and free-shipping thresholds.
+At-Risk Customers,15182,4479866.92,281.2,1.07,295.08,284.65,3.94,15.98,28.46,Launch win-back campaigns addressing delivery friction and high-value incentives.
+Lost Customers,29877,3803767.21,419.7,1.0,127.31,127.31,4.15,31.45,24.17,Use low-cost automated reactivation tests; avoid heavy paid retargeting spend.
