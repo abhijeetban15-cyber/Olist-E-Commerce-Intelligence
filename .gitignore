@@ -30,3 +30,6 @@ data/processed/*.sqlite
 # IDE
 .vscode/
 .idea/
+
+INTERVIEW_QUESTIONS_ANSWERS.md
+PROJECT_DOCUMENTATION.md
