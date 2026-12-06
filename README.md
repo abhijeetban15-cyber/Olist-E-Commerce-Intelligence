@@ -15,6 +15,7 @@ This project transforms raw multi-table marketplace CSVs into a validated relati
 ## 2. Business Problem
 
 Marketplace operators face four interconnected analytical questions:
+
 1. **Revenue & Growth:** What drives GMV, Average Order Value (AOV), seasonal spikes, and payment preferences?
 2. **Merchandising:** Which product categories and SKUs generate the majority of revenue (Pareto concentration) vs. freight drag?
 3. **Retention & CLV:** How severe is one-time buyer churn, and which customer segments warrant retention investment?
@@ -26,17 +27,17 @@ Marketplace operators face four interconnected analytical questions:
 
 Uses the 9 official tables of the **Olist Brazilian E-Commerce Dataset** (`data/raw/`):
 
-| File | Description | Raw Rows |
-| --- | --- | ---: |
-| `olist_orders_dataset.csv` | Order lifecycle timestamps & status (`order_id`, `customer_id`) | 99,441 |
-| `olist_order_items_dataset.csv` | Line-item prices, freight, product & seller links | 112,650 |
-| `olist_order_payments_dataset.csv` | Payment method, installments & payment value | 103,886 |
-| `olist_order_reviews_dataset.csv` | Customer review scores (1–5) & comments | 99,224 |
-| `olist_customers_dataset.csv` | Order-level `customer_id` & true `customer_unique_id` | 99,441 |
-| `olist_products_dataset.csv` | Category names & physical product dimensions | 32,951 |
-| `olist_sellers_dataset.csv` | Seller locations (`seller_id`, city, state, zip prefix) | 3,095 |
-| `olist_geolocation_dataset.csv` | Brazilian zip-prefix lat/lng coordinates (deduplicated to 19,015 zip prefixes) | 1,000,163 |
-| `product_category_name_translation.csv` | Portuguese-to-English product category mapping | 71 |
+| File                                      | Description                                                                    |  Raw Rows |
+| ----------------------------------------- | ------------------------------------------------------------------------------ | --------: |
+| `olist_orders_dataset.csv`              | Order lifecycle timestamps & status (`order_id`, `customer_id`)            |    99,441 |
+| `olist_order_items_dataset.csv`         | Line-item prices, freight, product & seller links                              |   112,650 |
+| `olist_order_payments_dataset.csv`      | Payment method, installments & payment value                                   |   103,886 |
+| `olist_order_reviews_dataset.csv`       | Customer review scores (1–5) & comments                                       |    99,224 |
+| `olist_customers_dataset.csv`           | Order-level `customer_id` & true `customer_unique_id`                      |    99,441 |
+| `olist_products_dataset.csv`            | Category names & physical product dimensions                                   |    32,951 |
+| `olist_sellers_dataset.csv`             | Seller locations (`seller_id`, city, state, zip prefix)                      |     3,095 |
+| `olist_geolocation_dataset.csv`         | Brazilian zip-prefix lat/lng coordinates (deduplicated to 19,015 zip prefixes) | 1,000,163 |
+| `product_category_name_translation.csv` | Portuguese-to-English product category mapping                                 |        71 |
 
 > **Important Olist Data Modeling Note:** `customer_id` in `olist_orders_dataset.csv` is generated *per order*. True customer identity across repeat orders requires joining on `customer_unique_id`.
 
@@ -59,6 +60,7 @@ flowchart LR
 ```
 
 ### Folder Structure
+
 ```text
 E-commerce Data Analytics/
 ├── .streamlit/
@@ -141,6 +143,7 @@ streamlit run dashboard/app.py
 ```
 
 **Run Automated Tests:**
+
 ```bash
 pytest -v
 ```
@@ -152,6 +155,7 @@ pytest -v
 All 17 analytical queries live in [sql/business_queries.sql](sql/business_queries.sql) and execute against [sql/schema.sql](sql/schema.sql).
 
 ### Example 1: Monthly Revenue & MoM Growth (`q02_monthly_revenue_trend`)
+
 ```sql
 WITH monthly AS (
     SELECT
@@ -179,6 +183,7 @@ ORDER BY month;
 ```
 
 ### Example 2: Repeat Purchase Rate on True Customer ID (`q10_repeat_purchase_rate`)
+
 ```sql
 WITH customer_orders AS (
     SELECT
@@ -198,6 +203,7 @@ FROM customer_orders;
 ```
 
 ### Example 3: Delivery Delay Impact on Review Score (`q15_delivery_delay_vs_review_score`)
+
 ```sql
 WITH bucketed AS (
     SELECT
@@ -227,16 +233,59 @@ ORDER BY delay_bucket;
 
 ## 8. Dashboard Pages & Screenshots Walkthrough
 
-Launch `streamlit run dashboard/app.py` to explore all six pages with shared sidebar **CSV Upload**, **Date Range Filter**, **Category Filter**, and **Order Status Filter**:
+Launch `streamlit run dashboard/app.py` to explore all six pages with shared sidebar **CSV Upload**, **Date Range Filter**, **Category Filter**, and **Order Status Filter**.
 
-1. **Executive Overview:** 5 KPI cards (GMV, Total Orders, Unique Customers, AOV, Avg Review & SLA), Monthly Revenue & Orders trend, Order Status breakdown, Top 10 Categories, Payment Share donut, Data Quality Audit table, and CSV/JSON/MD downloads.
-2. **Sales Analytics:** MoM Revenue Growth %, AOV vs Freight trend, Day-of-Week × Hour Activity Heatmap, Credit Card Installments vs Ticket Size, plus an **Interactive SQL Explorer** running all 17 SQLite queries live.
-3. **Product Analytics:** Top 10 SKUs by Revenue & Units Sold, Category Revenue Pareto curve, Price vs Review Score bubble plot, and searchable Category Scorecard.
-4. **Customer Analytics:** RFM Segmentation (`Champions`, `Loyal Customers`, `New Customers`, `Potential Loyalists`, `Needs Attention`, `At-Risk Customers`, `Lost Customers`), Recency vs Spend scatter, Review Score distribution, and Retention Playbook downloads.
-5. **Regional Analytics:** Brazil Geographic Revenue Map, Top 15 States by Revenue, Delivery Delay Rate & Transit Time by State, Delivery Delay vs Review Score cliff, and State Scorecard.
-6. **Business Insights:** Dynamically computed 4-part strategic insights (Full Dataset or Filtered Slice) with Markdown export.
+All dashboard screenshots are stored in the project's `images/` directory. The relative paths below work in GitHub and when viewing the README locally.
 
-*(To add visual screenshots for portfolio hosting, run `streamlit run dashboard/app.py` and capture each of the 6 pages into `reports/screenshots/`.)*
+### 1. Executive Overview
+
+5 KPI cards (GMV, Total Orders, Unique Customers, AOV, Avg Review & SLA), Monthly Revenue & Orders trend, Order Status breakdown, Top 10 Categories, Payment Share donut, Data Quality Audit table, and CSV/JSON/MD downloads.
+
+![Executive Overview - KPI cards and sales overview](<images/Screenshot%202026-12-07%20001201.png>)
+
+![Executive Overview - additional dashboard view](<images/Screenshot%202026-12-07%20001218.png>)
+
+### 2. Sales Analytics
+
+MoM Revenue Growth %, AOV vs Freight trend, Day-of-Week × Hour Activity Heatmap, Credit Card Installments vs Ticket Size, plus an **Interactive SQL Explorer** running all 17 SQLite queries live.
+
+![Sales Analytics - revenue and order trends](<images/Screenshot%202026-12-07%20001230.png>)
+
+![Sales Analytics - SQL explorer and additional analysis](<images/Screenshot%202026-12-07%20001245.png>)
+
+### 3. Product Analytics
+
+Top 10 SKUs by Revenue & Units Sold, Category Revenue Pareto curve, Price vs Review Score bubble plot, and searchable Category Scorecard.
+
+![Product Analytics - product performance](<images/Screenshot%202026-12-07%20001258.png>)
+
+![Product Analytics - category analysis](<images/Screenshot%202026-12-07%20001308.png>)
+
+### 4. Customer Analytics
+
+RFM Segmentation (`Champions`, `Loyal Customers`, `New Customers`, `Potential Loyalists`, `Needs Attention`, `At-Risk Customers`, `Lost Customers`), Recency vs Spend scatter, Review Score distribution, and Retention Playbook downloads.
+
+![Customer Analytics - RFM segmentation](<images/Screenshot%202026-12-07%20001322.png>)
+
+![Customer Analytics - customer behavior](<images/Screenshot%202026-12-07%20001335.png>)
+
+### 5. Regional Analytics
+
+Brazil Geographic Revenue Map, Top 15 States by Revenue, Delivery Delay Rate & Transit Time by State, Delivery Delay vs Review Score cliff, and State Scorecard.
+
+![Regional Analytics - geographic revenue](<images/Screenshot%202026-12-07%20001349.png>)
+
+![Regional Analytics - delivery performance by state](<images/Screenshot%202026-12-07%20001401.png>)
+
+### 6. Business Insights
+
+Dynamically computed 4-part strategic insights (Full Dataset or Filtered Slice) with Markdown export.
+
+![Business Insights dashboard](<images/Screenshot%202026-12-07%20001510.png>)
+
+> **Image folder:** `D:\CDAC\project\E-commerce Data Analytics\images\`
+>
+> Keep the `images` folder in the project root, at the same level as `README.md`. The README uses relative image paths so the screenshots render correctly on GitHub after the folder is pushed to the repository.
 
 ---
 
@@ -250,13 +299,3 @@ Launch `streamlit run dashboard/app.py` to explore all six pages with shared sid
 6. **Peak Seasonality (`INS-06`):** Black Friday month **2017-11** reached **R$ 1,172,639.23** across **7,423** orders — **70.0%** above the monthly median (`R$ 689,633.49`).
 
 ---
-
-## 10. Interview Explanation Guide
-
-When presenting this project in Data Analyst / Analytics Engineer interviews, highlight these five engineering & analytical decisions:
-
-1. **Solving the `customer_id` vs. `customer_unique_id` Trap:** Joining orders only on `customer_id` undercounts repeat buyers to 0% because Olist issues a fresh `customer_id` per order. Grouping by `customer_unique_id` reveals the true **3.04%** repeat purchase rate.
-2. **Preventing Geolocation Join Fan-Out:** `olist_geolocation_dataset.csv` contains **1,000,163** rows with multiple coordinates per zip prefix. Aggregating to **19,015** unique zip prefixes using median `lat`/`lng` before joining avoids multiplying order revenue rows.
-3. **Handling Extreme Frequency Skew in RFM:** Because ~97% of buyers have `Frequency = 1`, standard `pd.qcut(F, 5)` collapses or fails. Combining deterministic quintiles (`rank(method="first")`) for `R` and `M` with domain-calibrated tiers for `F` (`1->1, 2->3, 3->4, 4+->5`) produces actionable segments.
-4. **Non-Fabrication Data Governance:** Null delivery dates (`2,965` across all orders, including `8` delivered orders) are preserved as `NULL`/`NaT` and excluded from transit-day denominators rather than imputed with means, preventing artificial distortion of SLA metrics.
-5. **Star-Schema + SQL + App Separation:** Keeping cleaning (`src/data_processing.py`), SQL analytics (`sql/business_queries.sql`), segmentation (`src/rfm_segmentation.py`), and UI (`dashboard/`) decoupled makes the pipeline testable (`pytest`) and portable to Postgres/Snowflake/dbt.
